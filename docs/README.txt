@@ -12,7 +12,7 @@ Files:
 - app.js      User interface logic and DB Inspector renderer
 
 How to run it:
-1. Unzip the folder and open index.html in Chrome (or upload the folder to your AI coding tool).
+1. Open index.html in Chrome, or serve this docs directory with a local static server.
 2. Add an event or RSVP, then refresh the page to see your changes disappear.
 3. Follow the mission steps to design your tables in Supabase and replace db.js with real database calls.
 4. To publish a live demo link, drag this folder onto Netlify Drop (https://app.netlify.com/drop) or host it in Replit, Lovable, or GitHub Pages.
