@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Club Events</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Campus Club Events</h1>
+      <p>Student clubs, upcoming events, and RSVPs</p>
+    </div>
+    <div class="topbar-controls">
+      <span id="status-pill" class="status-pill mock">In-Memory Mock</span>
+      <button id="toggle-inspector-btn" type="button">Inspect Database</button>
+    </div>
+  </header>
+
+  <div id="alert-banner" class="banner hidden" role="status">
+    <span id="alert-text"></span>
+    <button id="dismiss-alert-btn" type="button" class="small">Dismiss</button>
+  </div>
+
+  <main class="layout">
+    <aside>
+      <section class="card">
+        <div class="card-header">
+          <h2>Clubs</h2>
+          <span id="club-count" class="count-badge">0</span>
+        </div>
+        <div id="clubs-list" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Add a Club</h2>
+        </div>
+        <form id="club-form" class="form-grid" novalidate>
+          <div>
+            <label for="club-name">Club name</label>
+            <input id="club-name" name="name" placeholder="e.g. Chess Society" />
+          </div>
+          <div>
+            <label for="club-category">Category</label>
+            <input id="club-category" name="category" placeholder="e.g. Games, Arts, Sports" />
+          </div>
+          <div>
+            <label for="club-email">Contact email</label>
+            <input id="club-email" name="contact_email" type="email" placeholder="chess@campus.edu" />
+          </div>
+          <button type="submit" class="primary">Add Club</button>
+        </form>
+      </section>
+    </aside>
+
+    <section>
+      <div class="card">
+        <div class="card-header">
+          <h2>Create an Event</h2>
+        </div>
+        <form id="event-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div>
+              <label for="event-club">Host club</label>
+              <select id="event-club" name="club_id"></select>
+            </div>
+            <div>
+              <label for="event-title">Event title</label>
+              <input id="event-title" name="title" placeholder="e.g. Spring Kickoff Social" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="event-date">Date</label>
+              <input id="event-date" name="event_date" type="date" />
+            </div>
+            <div>
+              <label for="event-location">Location</label>
+              <input id="event-location" name="location" placeholder="e.g. Quad Lawn" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="event-capacity">Capacity</label>
+              <input id="event-capacity" name="capacity" type="number" placeholder="30" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="submit" class="primary" style="width:100%;">Add Event</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="card-header" style="margin-bottom:0;">
+            <h2>Upcoming Events</h2>
+            <span id="event-count" class="count-badge">0</span>
+          </div>
+          <div>
+            <select id="club-filter" aria-label="Filter events by club"></select>
+          </div>
+        </div>
+        <div id="events-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="inspector-section" class="inspector hidden" aria-label="Database Inspector">
+    <div class="inspector-box">
+      <div class="inspector-head">
+        <div>
+          <h2>Database Inspector (Live Tables)</h2>
+          <div id="inspector-meta" class="inspector-sub">Showing current stored rows</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="refresh-inspector-btn" type="button" class="small">Refresh Tables</button>
+          <button id="close-inspector-btn" type="button" class="small">Hide</button>
+        </div>
+      </div>
+      <div id="inspector-log" class="inspector-log">Ready.</div>
+      <div id="inspector-tables" class="inspector-tables"></div>
+      <p class="inspector-note">
+        Demo DB Inspector: shows raw rows so you and reviewers can verify how tables, primary keys, and foreign keys behave in real time. Use made-up data only — never expose raw database tables publicly in an app with real user data.
+      </p>
+    </div>
+  </section>
+
+  <!-- Supabase JS client (loaded from CDN so no build step is needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
